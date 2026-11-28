@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fat Loss Diet Plan Creator — Kerala Meals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-badge">100% Browser-Based • No Sign-In • Kerala Kitchen</div>
+      <h1>Fat Loss Diet Plan Creator</h1>
+      <p class="subtitle">
+        Enter a few details to get a simple 7-day Kerala fat-loss meal plan with daily calorie targets and water intake guidance.
+      </p>
+    </header>
+
+    <main class="main-content">
+      <!-- User Details Form -->
+      <section class="card form-card" id="planner-form-section" aria-labelledby="form-heading">
+        <div class="card-header">
+          <h2 id="form-heading">Your Details</h2>
+          <p class="card-note">Everything stays privately in your browser.</p>
+        </div>
+
+        <form id="diet-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="age">Age <span class="unit">(years)</span></label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                min="16"
+                max="85"
+                placeholder="e.g. 29"
+                required
+              />
+              <span class="field-error" id="age-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="weight">Current Weight <span class="unit">(kg)</span></label>
+              <input
+                type="number"
+                id="weight"
+                name="weight"
+                min="35"
+                max="220"
+                step="0.5"
+                placeholder="e.g. 74"
+                required
+              />
+              <span class="field-error" id="weight-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="height">Height <span class="unit">(cm, optional)</span></label>
+              <input
+                type="number"
+                id="height"
+                name="height"
+                min="120"
+                max="225"
+                placeholder="e.g. 168"
+              />
+              <span class="field-error" id="height-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender <span class="unit">(for calorie accuracy)</span></label>
+              <select id="gender" name="gender">
+                <option value="neutral">Prefer not to say (Average)</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field full-width">
+            <label for="activity">Activity Level</label>
+            <select id="activity" name="activity" required>
+              <option value="sedentary">Sedentary — Desk job, little or no formal exercise</option>
+              <option value="light" selected>Lightly Active — Walking or light exercise 1–3 days/week</option>
+              <option value="moderate">Moderately Active — Workout / brisk walking 3–5 days/week</option>
+              <option value="very">Very Active — Hard exercise or physical work 6–7 days/week</option>
+            </select>
+          </div>
+
+          <div class="field full-width">
+            <span class="group-label">Food Preference</span>
+            <div class="pill-group" role="radiogroup" aria-label="Food Preference">
+              <label class="pill-option">
+                <input type="radio" name="preference" value="nonveg" checked />
+                <span>Non-Vegetarian</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="preference" value="fish" />
+                <span>Fish &amp; Veg (Pescatarian)</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="preference" value="egg" />
+                <span>Eggetarian</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="preference" value="veg" />
+                <span>Vegetarian</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field full-width">
+            <span class="group-label">Goal Speed</span>
+            <div class="pill-group three-col" role="radiogroup" aria-label="Goal Speed">
+              <label class="pill-option">
+                <input type="radio" name="speed" value="gentle" />
+                <span>
+                  <strong>Gentle</strong>
+                  <small>~0.25 kg/week • Easy to sustain</small>
+                </span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="speed" value="steady" checked />
+                <span>
+                  <strong>Steady</strong>
+                  <small>~0.5 kg/week • Recommended</small>
+                </span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="speed" value="focused" />
+                <span>
+                  <strong>Focused</strong>
+                  <small>~0.75 kg/week • Stricter deficit</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="generate-btn">
+              Create My 7-Day Kerala Diet Plan
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results-section" class="results-section hidden" aria-live="polite">
+        <div class="results-toolbar card">
+          <div>
+            <span class="results-tag">Your Personalized 7-Day Plan</span>
+            <h2 id="results-title">Kerala Fat-Loss Meal Plan</h2>
+            <p id="results-profile-summary" class="profile-summary"></p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-primary" id="regenerate-btn">
+              ↻ Generate Again
+            </button>
+            <button type="button" class="btn btn-secondary" id="print-btn">
+              Print / Save PDF
+            </button>
+            <button type="button" class="btn btn-ghost" id="edit-details-btn">
+              Edit Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Calorie & Water Summary Cards -->
+        <div class="metrics-grid">
+          <article class="card metric-card calorie-card">
+            <div class="metric-label">Daily Calorie Suggestion</div>
+            <div class="metric-value" id="calorie-target">—</div>
+            <div class="metric-sub" id="calorie-details">—</div>
+            <div class="metric-note" id="calorie-tip">—</div>
+          </article>
+
+          <article class="card metric-card water-card">
+            <div class="metric-label">Daily Water Target &amp; Quality</div>
+            <div class="metric-value" id="water-target">—</div>
+            <div class="metric-sub" id="water-glasses">—</div>
+            <ul class="water-quality-list" id="water-quality-list"></ul>
+          </article>
+        </div>
+
+        <!-- 7-Day Plan Grid -->
+        <div class="plan-header-row">
+          <div>
+            <h3>Weekly Kerala Meal Schedule</h3>
+            <p class="plan-hint">Click <strong>Swap</strong> on any meal if you'd like another Kerala dish for that slot.</p>
+          </div>
+        </div>
+
+        <div id="week-grid" class="week-grid"></div>
+
+        <!-- Simple Healthy Tips -->
+        <aside class="card tips-card">
+          <h3>Simple Kerala Fat-Loss Habits</h3>
+          <ul class="tips-list">
+            <li><strong>Portion control rice:</strong> Keep Matta rice to 1–1.5 katori/cup at lunch and fill half your plate with thoran, avial, or salad.</li>
+            <li><strong>Lighter oil &amp; coconut:</strong> Use 1–2 teaspoons of coconut oil per meal for tempering; prefer steaming, grilling, or tawa-searing over deep frying.</li>
+            <li><strong>Smart beverages:</strong> Enjoy plain <em>Kattan Chaya</em> (black tea) or coffee with minimal/no sugar and skip fried evening snacks (pazham pori, vada, puffs).</li>
+            <li><strong>Safe nutrition note:</strong> Calorie estimates are general guidelines for healthy adults. Consult a doctor or dietitian if you have medical conditions.</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Fat Loss Diet Plan Creator • Runs completely offline in your browser with no external services.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
